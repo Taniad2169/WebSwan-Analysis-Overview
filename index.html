@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The WebSwan - Your Path to a Stronger Online Presence</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a477d 0%, #b6dedd 100%);
+      color: #1f2937;
+    }
+
+    h1, h2, h3, p, .accordion-header {
+      font-weight: 700;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1a477d 0%, #b6dedd 100%);
+      color: white;
+      text-align: center;
+      padding: 2rem 1rem 3rem 1rem;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      position: relative;
+    }
+    .accordion-header:hover {
+      background-color: rgba(26,71,125,0.2);
+      transform: translateY(-2px);
+    }
+    .accordion-content {
+      display: none;
+      padding: 1rem 0;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+
+    /* Emoji animation */
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      opacity: 0;
+      z-index: 10;
+      pointer-events: none;
+    }
+    
+    .benefit-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    
+    .benefit-list li {
+      padding: 0.5rem 0;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .benefit-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #1a477d;
+      font-weight: bold;
+    }
+    
+    .highlight-box {
+      background-color: #f0f9ff;
+      border-left: 4px solid #1a477d;
+      padding: 1rem;
+      margin: 1rem 0;
+      border-radius: 0 4px 4px 0;
+    }
+    
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    .footer-link {
+      transition: all 0.3s ease;
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+    
+    .footer-link:hover {
+      background-color: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    /* 3D Banner Styles - UPDATED WITH YOUR COLORS! */
+    .banner-3d {
+      background: linear-gradient(135deg, #1a477d 0%, #b6dedd 100%);
+      color: white;
+      padding: 1.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: 
+        0 10px 25px rgba(0,0,0,0.2),
+        0 5px 10px rgba(0,0,0,0.1),
+        inset 0 1px 0 rgba(255,255,255,0.3),
+        inset 0 -5px 10px rgba(0,0,0,0.1);
+      position: relative;
+      margin: 1.5rem auto 0 auto;
+      max-width: 600px;
+      border: 1px solid rgba(255,255,255,0.2);
+      transform: perspective(500px) rotateX(5deg);
+      transition: all 0.3s ease;
+      animation: float 3s ease-in-out infinite;
+      z-index: 20;
+    }
+
+    .banner-3d:hover {
+      transform: perspective(500px) rotateX(5deg) translateY(-5px);
+      box-shadow: 
+        0 15px 35px rgba(0,0,0,0.3),
+        0 8px 15px rgba(0,0,0,0.2),
+        inset 0 1px 0 rgba(255,255,255,0.4),
+        inset 0 -5px 10px rgba(0,0,0,0.15);
+    }
+
+    @keyframes float {
+      0%, 100% { transform: perspective(500px) rotateX(5deg) translateY(0px); }
+      50% { transform: perspective(500px) rotateX(5deg) translateY(-8px); }
+    }
+
+    .banner-content {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .pointing-finger {
+      font-size: 2rem;
+      animation: pointDown 2s ease-in-out infinite;
+      filter: drop-shadow(0 2px 3px rgba(0,0,0,0.3));
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    @keyframes pointDown {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(5px) scale(1.1); }
+    }
+
+    .banner-glow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+      border-radius: 16px;
+      pointer-events: none;
+    }
+
+    /* UPDATED: Water Drops Styles - HIGHER & LARGER */
+    .water-drop {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.4);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 5;
+      animation: dropFall 6s linear infinite;
+      filter: blur(1px);
+    }
+
+    @keyframes dropFall {
+      0% {
+        transform: translateY(-100px) scale(0.8);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.8;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(500px) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    .water-bubble {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 5;
+      animation: bubbleFloat 10s ease-in-out infinite;
+      filter: blur(0.5px);
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0.4;
+      }
+      25% {
+        transform: translateY(-30px) translateX(15px) scale(1.1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-50px) translateX(-10px) scale(1.3);
+        opacity: 0.5;
+      }
+      75% {
+        transform: translateY(-30px) translateX(10px) scale(1);
+        opacity: 0.6;
+      }
+    }
+
+    /* Enhanced text visibility */
+    .header-text {
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* New section styling */
+    .intro-section {
+      background: linear-gradient(135deg, #e3f2fd 0%, #f3e5f5 100%);
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border-left: 6px solid #1a477d;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .section-number {
+      background: #1a477d;
+      color: white;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* NEW: Clicking finger animation for accordion headers */
+    .click-indicator {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: #1a477d;
+      opacity: 0.8;
+      transition: all 0.3s ease;
+    }
+
+    .clicking-finger {
+      font-size: 1.5rem;
+      animation: clickPulse 1.5s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes clickPulse {
+      0%, 100% { 
+        transform: scale(1) translateY(0);
+      }
+      25% { 
+        transform: scale(1.1) translateY(-2px);
+      }
+      50% { 
+        transform: scale(1.2) translateY(-4px);
+      }
+      75% { 
+        transform: scale(1.1) translateY(-2px);
+      }
+    }
+
+    .accordion-header:hover .click-indicator {
+      opacity: 1;
+      transform: translateX(-3px);
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header>
+    <h1 class="text-4xl md:text-5xl mb-2 header-text">The WebSwan</h1>
+    <p class="text-lg md:text-xl mb-2 header-text">Your Path to a Stronger Online Presence</p>
+    
+    <!-- 3D Banner - NOW WITH YOUR BEAUTIFUL COLORS! -->
+    <div class="banner-3d">
+      <div class="banner-glow"></div>
+      <div class="banner-content">
+        <span>Click the banners below to explore insights that reveal what makes a website perform beautifully and grow online</span>
+        <div class="pointing-finger">👇</div>
+      </div>
+    </div>
+
+    <!-- Water Drops Container -->
+    <div id="water-drops-container"></div>
+
+    <!-- Animated emojis container -->
+    <div id="emoji-container"></div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-4xl mx-auto p-6 bg-white rounded-xl shadow-lg mt-8 mb-8">
+    
+    <!-- Introduction Section -->
+    <div class="intro-section">
+      <h2 class="text-2xl font-bold text-gray-800 mb-4 text-center">The Anatomy of a High-Performing Website</h2>
+      <p class="text-lg text-gray-700 leading-relaxed">
+        A professional, high-performing website that ranks well on search engines and keeps visitors engaged usually has around 10 core components working in harmony. Think of them like the organs of a living website — each one keeps it healthy, visible, and beautiful.
+      </p>
+    </div>
+    
+    <!-- Accordion Section -->
+    <div class="accordion">
+      <!-- HTML Validator -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-blue-100 text-blue-800 px-4 py-3 rounded" data-target="htmlValidator">
+          <div class="flex items-center gap-3">
+            <div class="section-number">1</div>
+            <span>HTML Validator</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="htmlValidator">
+          <p class="mb-3">The HTML Validator checks your website's HTML structure for errors and compliance with web standards. Think of it as a spell-checker for your website's code.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To ensure your website code follows proper structure so browsers can interpret it correctly.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Benefits:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Better Compatibility:</strong> Clean HTML works consistently across all browsers and devices</li>
+            <li><strong>Improved SEO:</strong> Search engines can better understand and rank properly structured websites</li>
+            <li><strong>Faster Loading:</strong> Error-free code loads more efficiently</li>
+            <li><strong>Enhanced Accessibility:</strong> Proper HTML helps screen readers interpret your content for visually impaired users</li>
+            <li><strong>Future-Proofing:</strong> Standards-compliant code works better with new technologies</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Websites with valid HTML have up to 30% fewer display issues and rank higher in search results because search engines don't have to guess what your content means.</p>
+        </div>
+      </div>
+
+      <!-- SEO Score -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-blue-100 text-blue-800 px-4 py-3 rounded" data-target="seoScore">
+          <div class="flex items-center gap-3">
+            <div class="section-number">2</div>
+            <span>SEO Score</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="seoScore">
+          <p class="mb-3">SEO Score measures how well your website is optimized for search engines like Google. It's like a report card for your website's visibility potential.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To evaluate how easily search engines can find, understand, and rank your website content.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Benefits of High SEO Score:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>More Organic Traffic:</strong> Appear higher in search results without paying for ads</li>
+            <li><strong>Targeted Visitors:</strong> Attract people actively searching for what you offer</li>
+            <li><strong>Cost-Effective Marketing:</strong> Free traffic compared to paid advertising</li>
+            <li><strong>Credibility Boost:</strong> Top search positions build trust with potential customers</li>
+            <li><strong>24/7 Visibility:</strong> Your website works for you even when you're sleeping</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> The first page of Google captures 92% of all search traffic. Websites with SEO scores above 85% get 3x more organic traffic than those scoring below 60%.</p>
+          
+          <p class="mt-3"><strong>Key Factors:</strong> Content quality, keyword optimization, site speed, mobile-friendliness, backlinks, and technical structure all contribute to your SEO score.</p>
+        </div>
+      </div>
+
+      <!-- Google PageSpeed -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-blue-100 text-blue-800 px-4 py-3 rounded" data-target="googlePageSpeed">
+          <div class="flex items-center gap-3">
+            <div class="section-number">3</div>
+            <span>⚡ Google PageSpeed</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="googlePageSpeed">
+          <p class="mb-3">Google PageSpeed tests how quickly your website loads and becomes interactive. In our fast-paced world, speed equals satisfaction.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To measure and optimize your website's loading performance for better user experience and SEO.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Benefits of Fast Loading:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Lower Bounce Rates:</strong> 53% of visitors leave if a site takes more than 3 seconds to load</li>
+            <li><strong>Higher Conversions:</strong> A 1-second delay can reduce conversions by 7%</li>
+            <li><strong>Better SEO Ranking:</strong> Google explicitly uses page speed as a ranking factor</li>
+            <li><strong>Improved User Experience:</strong> Fast sites keep visitors engaged and happy</li>
+            <li><strong>Mobile Performance:</strong> Critical for mobile users who may have slower connections</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Amazon found that every 100ms of latency cost them 1% in sales. The BBC lost 10% of their users for every additional second their pages took to load.</p>
+          
+          <p class="mt-3"><strong>Speed Targets:</strong> Aim for under 3 seconds for full page load, and under 1.5 seconds for meaningful content display. Scores above 90 are considered excellent.</p>
+        </div>
+      </div>
+
+      <!-- User Experience (UX) & Navigation -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-purple-100 text-purple-800 px-4 py-3 rounded" data-target="userExperience">
+          <div class="flex items-center gap-3">
+            <div class="section-number">4</div>
+            <span>🧠 User Experience (UX) & Navigation</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="userExperience">
+          <p class="mb-3">User Experience encompasses everything that affects a visitor's interaction with your website. Great UX means visitors can accomplish their goals effortlessly and enjoyably.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To create clean, intuitive layouts with clear menus, buttons, and calls-to-action that guide visitors seamlessly.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Key Principles:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Intuitive Navigation:</strong> Visitors should find what they need within 3 clicks</li>
+            <li><strong>Clear Hierarchy:</strong> Important content and actions should be immediately visible</li>
+            <li><strong>Consistent Patterns:</strong> Familiar navigation patterns reduce cognitive load</li>
+            <li><strong>Mobile-First Design:</strong> Optimized for thumb-friendly navigation on all devices</li>
+            <li><strong>Reduced Friction:</strong> Minimize steps between intention and action</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Benefits of Excellent UX:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Higher Conversions:</strong> Intuitive sites convert 20-40% better</li>
+            <li><strong>Longer Sessions:</strong> Good UX keeps visitors engaged 2-3x longer</li>
+            <li><strong>Brand Loyalty:</strong> Positive experiences build trust and repeat visits</li>
+            <li><strong>Competitive Advantage:</strong> Stand out in crowded markets</li>
+            <li><strong>Lower Support Costs:</strong> Fewer confused visitors needing help</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Companies that prioritize UX see up to 400% higher conversion rates. Every $1 invested in UX brings $100 in return on average.</p>
+        </div>
+      </div>
+
+      <!-- Design & Branding -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-pink-100 text-pink-800 px-4 py-3 rounded" data-target="designBranding">
+          <div class="flex items-center gap-3">
+            <div class="section-number">5</div>
+            <span>🎨 Design & Branding</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="designBranding">
+          <p class="mb-3">Design and branding create the visual personality of your website. They communicate your values, build recognition, and establish emotional connections with visitors.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To create consistent colors, fonts, and visual styles that reflect your brand identity while being modern, professional, and aligned with your audience's taste.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Design Elements:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Visual Consistency:</strong> Unified color palettes, typography, and imagery</li>
+            <li><strong>High-Quality Visuals:</strong> Professional photography and balanced whitespace</li>
+            <li><strong>Brand Personality:</strong> Colors and styles that evoke desired emotions</li>
+            <li><strong>Modern Aesthetics:</strong> Current design trends that feel fresh and relevant</li>
+            <li><strong>Accessible Design:</strong> Colors and contrasts that work for all users</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Benefits of Strong Design:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Brand Recognition:</strong> Consistent design increases recognition by 80%</li>
+            <li><strong>Trust Building:</strong> Professional design builds immediate credibility</li>
+            <li><strong>Emotional Connection:</strong> Visual storytelling creates memorable experiences</li>
+            <li><strong>Higher Perceived Value:</strong> Good design justifies premium pricing</li>
+            <li><strong>Competitive Differentiation:</strong> Stand out in crowded markets</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> 94% of first impressions are design-related. Companies with strong design outperform competitors by 219% over 10 years.</p>
+        </div>
+      </div>
+
+      <!-- NEW: Mobile Responsiveness -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-green-100 text-green-800 px-4 py-3 rounded" data-target="mobileResponsiveness">
+          <div class="flex items-center gap-3">
+            <div class="section-number">6</div>
+            <span>📱 Mobile Responsiveness</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="mobileResponsiveness">
+          <p class="mb-3">Mobile responsiveness ensures your website adapts perfectly to phones and tablets. With most visitors coming from mobile devices, mobile-first design is no longer optional—it's essential.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To provide an optimal viewing and interaction experience across all devices, from desktop computers to mobile phones.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Mobile-First Essentials:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Fluid Layouts:</strong> Content that resizes and reflows based on screen size</li>
+            <li><strong>Touch-Friendly Interfaces:</strong> Buttons and links sized for finger navigation</li>
+            <li><strong>Optimized Images:</strong> Properly scaled visuals that load quickly on mobile networks</li>
+            <li><strong>Readable Text:</strong> Font sizes that remain legible on small screens</li>
+            <li><strong>Fast Performance:</strong> Optimized for slower mobile connections</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Benefits of Mobile Optimization:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Broader Reach:</strong> 60-70% of web traffic comes from mobile devices</li>
+            <li><strong>Better SEO:</strong> Google uses mobile-first indexing for rankings</li>
+            <li><strong>Higher Engagement:</strong> Mobile-optimized sites keep users 2x longer</li>
+            <li><strong>Increased Conversions:</strong> Mobile-friendly sites convert 35% better</li>
+            <li><strong>Competitive Edge:</strong> Stand out against non-optimized competitors</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> 57% of users won't recommend a business with a poorly designed mobile site. Mobile-optimized websites see 45% higher conversion rates than non-optimized ones.</p>
+        </div>
+      </div>
+
+      <!-- NEW: Security (SSL Certificate & Secure Headers) -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-red-100 text-red-800 px-4 py-3 rounded" data-target="security">
+          <div class="flex items-center gap-3">
+            <div class="section-number">7</div>
+            <span>🔒 Security (SSL Certificate & Secure Headers)</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="security">
+          <p class="mb-3">Website security protects both your business and your visitors from cyber threats. HTTPS is now a fundamental requirement that builds trust and boosts SEO performance.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To implement comprehensive security measures including SSL certificates, secure headers, firewalls, and regular updates to protect user data and prevent attacks.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Essential Security Components:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>SSL Certificate:</strong> Encrypts data between browser and server</li>
+            <li><strong>Security Headers:</strong> HTTP headers that prevent common attacks</li>
+            <li><strong>Web Application Firewall:</strong> Blocks malicious traffic and attacks</li>
+            <li><strong>Regular Updates:</strong> Patches vulnerabilities in CMS and plugins</li>
+            <li><strong>Secure Authentication:</strong> Strong password policies and 2FA</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Benefits of Robust Security:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Visitor Trust:</strong> HTTPS and security badges build confidence</li>
+            <li><strong>SEO Advantage:</strong> Google ranks secure sites higher</li>
+            <li><strong>Data Protection:</strong> Safeguards sensitive customer information</li>
+            <li><strong>Legal Compliance:</strong> Meets data protection regulations</li>
+            <li><strong>Business Continuity:</strong> Prevents downtime from security breaches</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> 85% of users won't complete a purchase if a site isn't secure. Websites without SSL certificates lose 35% of potential conversions due to security warnings.</p>
+        </div>
+      </div>
+
+      <!-- NEW: Technical Health (HTML Validator & Clean Code) -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-indigo-100 text-indigo-800 px-4 py-3 rounded" data-target="technicalHealth">
+          <div class="flex items-center gap-3">
+            <div class="section-number">8</div>
+            <span>🧩 Technical Health (HTML Validator & Clean Code)</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="technicalHealth">
+          <p class="mb-3">Technical health refers to the underlying code quality and structure of your website. Clean, valid code ensures search engines can properly read and rank your content.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To maintain error-free code, proper HTML structure, and validation compliance that improves speed, accessibility, and overall performance.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Technical Health Components:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Valid HTML/CSS:</strong> Code that follows web standards</li>
+            <li><strong>Semantic Markup:</strong> Proper use of HTML elements for meaning</li>
+            <li><strong>Clean Architecture:</strong> Well-organized file structure</li>
+            <li><strong>Error Handling:</strong> Proper management of broken links and 404s</li>
+            <li><strong>Performance Optimization:</strong> Minified code and efficient assets</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Benefits of Technical Excellence:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Better SEO:</strong> Search engines prefer well-structured sites</li>
+            <li><strong>Faster Loading:</strong> Clean code loads 40-60% faster</li>
+            <li><strong>Enhanced Accessibility:</strong> Proper structure helps screen readers</li>
+            <li><strong>Easier Maintenance:</strong> Clean code is simpler to update</li>
+            <li><strong>Future Compatibility:</strong> Standards-compliant code works longer</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Websites with clean code have 25% lower bounce rates and rank 1.5 positions higher on average in search results compared to sites with coding errors.</p>
+        </div>
+      </div>
+
+      <!-- NEW: Legal Compliance & Cookie Banner -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-yellow-100 text-yellow-800 px-4 py-3 rounded" data-target="legalCompliance">
+          <div class="flex items-center gap-3">
+            <div class="section-number">9</div>
+            <span>🍪 Legal Compliance & Cookie Banner</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="legalCompliance">
+          <p class="mb-3">Legal compliance ensures your website meets regulatory requirements for privacy and data protection. Proper cookie consent and privacy policies build trust and demonstrate professionalism.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To implement GDPR/CCPA-compliant cookie consent mechanisms and comprehensive privacy policies that protect users' rights while building trust through transparency.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Legal Requirements:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Cookie Consent Banner:</strong> Clear opt-in for tracking cookies</li>
+            <li><strong>Privacy Policy:</strong> Comprehensive data handling disclosure</li>
+            <li><strong>Terms of Service:</strong> Clear rules for website usage</li>
+            <li><strong>Accessibility Statement:</strong> Commitment to inclusive design</li>
+            <li><strong>Data Protection:</strong> Safeguards for user information</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Benefits of Legal Compliance:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Risk Mitigation:</strong> Avoids costly fines and legal actions</li>
+            <li><strong>User Trust:</strong> Transparency builds customer confidence</li>
+            <li><strong>Professional Image:</strong> Shows you take business seriously</li>
+            <li><strong>Global Reach:</strong> Compliant with international regulations</li>
+            <li><strong>Competitive Advantage:</strong> Stand out as trustworthy and reliable</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Companies without proper cookie compliance have faced fines up to $7,500 per violation. 70% of consumers check privacy policies before making online purchases from new businesses.</p>
+        </div>
+      </div>
+
+      <!-- Content Quality & Relevance -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-green-100 text-green-800 px-4 py-3 rounded" data-target="contentQuality">
+          <div class="flex items-center gap-3">
+            <div class="section-number">10</div>
+            <span>✍️ Content Quality & Relevance</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="contentQuality">
+          <p class="mb-3">Content is the heart of your website - it's what visitors come for and what search engines evaluate to understand your relevance and authority.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To provide engaging, original content that speaks to your audience's needs while satisfying search engine requirements for valuable, updated content.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Content Excellence Elements:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Audience-Centric:</strong> Content that directly addresses visitor pain points and questions</li>
+            <li><strong>Original & Valuable:</strong> Unique insights not found elsewhere</li>
+            <li><strong>Regular Updates:</strong> Fresh content signals active, relevant business</li>
+            <li><strong>Clear Messaging:</strong> Compelling value propositions and calls-to-action</li>
+            <li><strong>Multi-Format:</strong> Text, images, videos catering to different learning styles</li>
+            <li><strong>SEO-Optimized:</strong> Strategic keyword placement and semantic structure</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Benefits of Quality Content:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Higher Rankings:</strong> Quality content is Google's #1 ranking factor</li>
+            <li><strong>Increased Engagement:</strong> Valuable content keeps visitors 3x longer</li>
+            <li><strong>Authority Building:</strong> Establishes you as an industry expert</li>
+            <li><strong>Social Sharing:</strong> Great content gets shared, building backlinks naturally</li>
+            <li><strong>Conversion Fuel:</strong> Compelling content drives action and sales</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Websites with blogs have 434% more indexed pages and 97% more inbound links. Companies that publish 16+ blog posts monthly get 3.5x more traffic than those publishing 0-4.</p>
+        </div>
+      </div>
+
+      <!-- Importance of Working with a Certified Web Designer -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-blue-100 text-blue-800 px-4 py-3 rounded" data-target="webDesigner">
+          <div class="flex items-center gap-3">
+            <div class="section-number">11</div>
+            <span>Importance of Working with a Certified Web Designer</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="webDesigner">
+          <p class="mb-3">A certified web designer brings expertise that transforms your online presence from basic to exceptional, delivering measurable business results.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To leverage professional expertise for creating websites that perform well technically, visually, and commercially.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Benefits of Professional Web Design:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Technical Excellence:</strong> Clean code, proper structure, and optimized performance</li>
+            <li><strong>SEO Optimization:</strong> Built-in search engine friendly architecture</li>
+            <li><strong>Mobile Responsiveness:</strong> Perfect display across all devices and screen sizes</li>
+            <li><strong>Security Implementation:</strong> Protection against common vulnerabilities</li>
+            <li><strong>User Experience Design:</strong> Intuitive navigation that converts visitors to customers</li>
+            <li><strong>Brand Consistency:</strong> Cohesive visual identity that builds recognition</li>
+            <li><strong>Future-Proofing:</strong> Scalable architecture that grows with your business</li>
+            <li><strong>Time Savings:</strong> Professional work eliminates costly trial-and-error</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Professionally designed websites convert 2-3x better than DIY sites. 75% of consumers judge a company's credibility based on their website design. Businesses that invest in professional web design see an average ROI of 200%.</p>
+          
+          <p class="mt-3"><strong>Certification Matters:</strong> Certified designers stay current with evolving web standards, accessibility requirements, and security best practices that amateurs often miss.</p>
+        </div>
+      </div>
+
+      <!-- Custom Web Design vs Template Website -->
+      <div class="accordion-item mb-4">
+        <div class="accordion-header bg-blue-100 text-blue-800 px-4 py-3 rounded" data-target="customVsTemplate">
+          <div class="flex items-center gap-3">
+            <div class="section-number">12</div>
+            <span>Custom Web Design vs Template Website</span>
+          </div>
+          <div class="click-indicator">
+            <span class="clicking-finger">👆</span>
+            <span>Click Me!</span>
+          </div>
+        </div>
+        <div class="accordion-content px-4 py-2" id="customVsTemplate">
+          <p class="mb-3">This choice determines whether your website will be a unique business asset or a generic online placeholder with limitations.</p>
+          
+          <div class="highlight-box">
+            <p><strong>Purpose:</strong> To understand the strategic difference between a tailored solution and an off-the-shelf approach.</p>
+          </div>
+          
+          <p class="mb-2"><strong>Custom Web Design Advantages:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Unique Brand Identity:</strong> Stand out from competitors with a distinctive design</li>
+            <li><strong>Optimized Performance:</strong> Code tailored specifically to your content and goals</li>
+            <li><strong>Scalability:</strong> Architecture designed to grow with your business needs</li>
+            <li><strong>Better SEO:</strong> Clean, semantic code that search engines prefer</li>
+            <li><strong>Specific Functionality:</strong> Features built exactly for your business processes</li>
+            <li><strong>Ownership:</strong> Complete control over design and functionality</li>
+            <li><strong>Security:</strong> Reduced vulnerability from widely-used template code</li>
+          </ul>
+          
+          <p class="mb-2 mt-3"><strong>Template Website Limitations:</strong></p>
+          <ul class="benefit-list">
+            <li><strong>Generic Appearance:</strong> Similar look to thousands of other websites</li>
+            <li><strong>Performance Issues:</strong> Bloated code with features you don't need</li>
+            <li><strong>Limited Customization:</strong> Constrained by template structure</li>
+            <li><strong>SEO Challenges:</strong> Often harder to optimize for search engines</li>
+            <li><strong>Security Risks:</strong> Popular templates are targets for hackers</li>
+            <li><strong>Ongoing Costs:</strong> License fees, premium feature purchases</li>
+          </ul>
+          
+          <p class="mt-3"><strong>Real-World Impact:</strong> Custom websites have 35% higher conversion rates than template sites. 48% of users cite website design as the number factor in determining business credibility, making unique design a competitive advantage.</p>
+          
+          <p class="mt-3"><strong>When Templates Work:</strong> Templates can be suitable for simple brochure sites with limited functionality needs and tight budgets, but they rarely support significant business growth.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-blue-900 text-white text-center py-6 mt-auto">
+    <p>© 2025 The WebSwan. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="https://www.thewebswan.com" class="footer-link underline" target="_blank">
+        Visit Our Website
+      </a>
+      <a href="https://www.webswandigitalsolutions.com" class="footer-link underline" target="_blank">
+        Visit Our Landing Page: Fill out the form for your free demo/website analysis
+      </a>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script>
+    // Accordion
+    const headers = document.querySelectorAll('.accordion-header');
+    headers.forEach(header => {
+      header.addEventListener('click', () => {
+        const target = document.getElementById(header.dataset.target);
+        const isVisible = target.style.display === 'block';
+        document.querySelectorAll('.accordion-content').forEach(c => c.style.display = 'none');
+        target.style.display = isVisible ? 'none' : 'block';
+      });
+    });
+
+    // Emoji animation
+    const emojis = ['🌐','🎯','💯','💻','🔐'];
+    const corners = [
+      {x: 0, y: 0}, // top-left
+      {x: window.innerWidth, y: 0}, // top-right
+      {x: 0, y: 0}, // top-left again for variety
+      {x: window.innerWidth, y: window.innerHeight}, // bottom-right
+      {x: window.innerWidth/2, y: window.innerHeight} // bottom-center
+    ];
+    const container = document.getElementById('emoji-container');
+
+    function animateEmoji(index=0){
+      const emoji = document.createElement('div');
+      emoji.className = 'emoji';
+      emoji.textContent = emojis[index];
+      container.appendChild(emoji);
+
+      const corner = corners[index % corners.length];
+      emoji.style.left = corner.x + 'px';
+      emoji.style.top = corner.y + 'px';
+      emoji.style.opacity = 1;
+      emoji.style.transform = 'scale(1) translate(0,0)';
+      
+      let scale = 1;
+      let opacity = 1;
+      let posX = parseFloat(corner.x);
+      let posY = parseFloat(corner.y);
+      const centerX = window.innerWidth/2 - 20;
+      const centerY = 100; // near header text
+
+      const interval = setInterval(() => {
+        // move towards center
+        posX += (centerX - posX) * 0.05;
+        posY += (centerY - posY) * 0.05;
+        scale += 0.05;
+        opacity -= 0.02;
+        emoji.style.left = posX + 'px';
+        emoji.style.top = posY + 'px';
+        emoji.style.transform = `scale(${scale})`;
+        emoji.style.opacity = opacity;
+        if(opacity <= 0){
+          clearInterval(interval);
+          emoji.remove();
+          animateEmoji((index + 1) % emojis.length);
+        }
+      }, 30);
+    }
+
+    animateEmoji();
+
+    // UPDATED: Water Drops Animation - HIGHER & LARGER
+    const waterContainer = document.getElementById('water-drops-container');
+    
+    function createWaterDrop() {
+      const drop = document.createElement('div');
+      const size = Math.random() * 15 + 10; // 10px to 25px (LARGER)
+      const left = Math.random() * 100; // 0% to 100%
+      const delay = Math.random() * 3; // 0s to 3s
+      const duration = Math.random() * 3 + 4; // 4s to 7s (FASTER)
+      
+      drop.className = 'water-drop';
+      drop.style.width = `${size}px`;
+      drop.style.height = `${size}px`;
+      drop.style.left = `${left}%`;
+      drop.style.animationDelay = `${delay}s`;
+      drop.style.animationDuration = `${duration}s`;
+      
+      waterContainer.appendChild(drop);
+      
+      // Remove drop after animation completes
+      setTimeout(() => {
+        if (drop.parentNode) {
+          drop.parentNode.removeChild(drop);
+        }
+      }, (delay + duration) * 1000);
+    }
+    
+    function createWaterBubble() {
+      const bubble = document.createElement('div');
+      const size = Math.random() * 20 + 15; // 15px to 35px (LARGER)
+      const left = Math.random() * 100; // 0% to 100%
+      const top = Math.random() * 30 + 10; // 10% to 40% (HIGHER POSITION)
+      const delay = Math.random() * 5; // 0s to 5s
+      const duration = Math.random() * 6 + 8; // 8s to 14s
+      
+      bubble.className = 'water-bubble';
+      bubble.style.width = `${size}px`;
+      bubble.style.height = `${size}px`;
+      bubble.style.left = `${left}%`;
+      bubble.style.top = `${top}%`;
+      bubble.style.animationDelay = `${delay}s`;
+      bubble.style.animationDuration = `${duration}s`;
+      
+      waterContainer.appendChild(bubble);
+      
+      // Remove bubble after animation completes
+      setTimeout(() => {
+        if (bubble.parentNode) {
+          bubble.parentNode.removeChild(bubble);
+        }
+      }, (delay + duration) * 1000);
+    }
+    
+    // Create initial water effects - MORE FREQUENT
+    for (let i = 0; i < 12; i++) {
+      setTimeout(() => {
+        createWaterDrop();
+        if (i % 2 === 0) {
+          createWaterBubble();
+        }
+      }, i * 500);
+    }
+    
+    // Continue creating water effects - MORE FREQUENT
+    setInterval(() => {
+      if (Math.random() > 0.2) {
+        createWaterDrop();
+      }
+      if (Math.random() > 0.5) {
+        createWaterBubble();
+      }
+    }, 800);
+  </script>
+
+</body>
+</html>
